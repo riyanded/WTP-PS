@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTP PS Dashboard - PLant PS Temp</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="connection-alarm" class="connection-alarm hidden">
+      <i class="ph ph-warning-circle"></i>
+      <span id="alarm-text">Data Update < 5 Menit!</span>
+    </div>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">PS</div>
+          <div class="logo-text">
+            <span class="aqua">WATER</span>
+            <span class="check">TREATMENT</span>
+          </div>
+        </div>
+
+        <div class="sidebar-menu-wrapper">
+          <div class="menu-header">
+            <i class="ph ph-drop"></i>
+            <span>Plant PS Temp</span>
+            <i class="ph ph-caret-down"></i>
+          </div>
+          <ul class="sidebar-menu">
+            <li><a href="index.html">Source & Usage</a></li>
+            <li><a href="pressure-monitoring.html">Pressure Monitoring</a></li>
+            <li><a href="distribution.html">Distribution</a></li>
+            <li><a href="plant-botanic.html">Plant Botanic</a></li>
+            <li class="active">
+              <a href="plant-ps-temp.html">Plant PS Temp</a>
+            </li>
+            <li><a href="plant-ps-final.html">Plant PS Final</a></li>
+            <li><a href="activity-monitoring.html">Activity Monitoring</a></li>
+            <li><a href="maintenance.html">Maintenance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="header-section" style="margin-bottom: 24px">
+          <h2 style="font-size: 24px; margin-bottom: 4px">Plant PS Temp</h2>
+          <p
+            id="last-update-ps"
+            style="color: var(--text-muted); font-size: 14px"
+          >
+            Last Update: Sedang memuat...
+          </p>
+        </div>
+
+        <div class="machine-grid">
+          <div class="machine-card" style="grid-column: 1 / -1">
+            <div class="mc-header">
+              <h3><i class="ph ph-waves"></i> PRESSURE</h3>
+            </div>
+            <div class="mc-body">
+              <div
+                class="mc-row"
+                style="
+                  background: #f8fafc;
+                  padding: 6px;
+                  border-radius: 6px;
+                  margin-bottom: 10px;
+                  display: flex;
+                  justify-content: center;
+                  gap: 10px;
+                "
+              >
+                <span style="font-weight: 500">Line Pressure</span>
+                <strong id="press-val" style="color: #10b981; font-size: 16px"
+                  >- Bar</strong
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-drop"></i> Tangki RWT</h3>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>RWT Level</span> <strong id="rwt-level">- cm</strong>
+              </div>
+              <div
+                class="mc-row"
+                style="
+                  background: #eff6ff;
+                  padding: 8px;
+                  border-radius: 6px;
+                  margin-bottom: 8px;
+                "
+              >
+                <span>RWT Volume</span>
+                <strong id="rwt-vol" style="color: var(--primary-blue)"
+                  >- m³</strong
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-drop"></i> Tangki CWT</h3>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>CWT Level</span> <strong id="cwt-level">- cm</strong>
+              </div>
+              <div
+                class="mc-row"
+                style="
+                  background: #eff6ff;
+                  padding: 8px;
+                  border-radius: 6px;
+                  margin-bottom: 8px;
+                "
+              >
+                <span>CWT Volume</span>
+                <strong id="cwt-vol" style="color: var(--primary-blue)"
+                  >- m³</strong
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-drop"></i> WATER QUALITY-INLET</h3>
+              <span id="" class="status-badge inactive">1</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Turbidity Inlet</span>
+                <strong id="turb-inlet">- NTU</strong>
+              </div>
+              <div class="mc-row">
+                <span>TDS Inlet</span> <strong id="tds-inlet">- ppm</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-drop"></i> WATER QUALITY-BEFORE SF</h3>
+              <span id="" class="status-badge inactive">2</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Turbidity Before SF</span>
+                <strong id="turb-before">- NTU</strong>
+              </div>
+              <div class="mc-row">
+                <span>TDS Before SF</span>
+                <strong id="tds-before">- ppm</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-drop"></i> WATER QUALITY-AFTER SF</h3>
+              <span id="" class="status-badge inactive">3</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Turbidity After SF</span>
+                <strong id="turb-after">- NTU</strong>
+              </div>
+              <div class="mc-row">
+                <span>TDS After SF</span> <strong id="tds-after">- ppm</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-drop"></i> WATER QUALITY-OUT DISTRIBUTION</h3>
+              <span id="" class="status-badge inactive">4</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Turbidity Out Dist</span>
+                <strong id="turb-out">- NTU</strong>
+              </div>
+              <div class="mc-row">
+                <span>TDS Out Dist</span> <strong id="tds-out">- ppm</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-engine"></i> POMPA DISTRIBUSI 1</h3>
+              <span id="d1-status" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Running Hour</span> <strong id="d1-rh">- H</strong>
+              </div>
+              <div class="mc-row">
+                <span>Ampere</span> <strong id="d1-amp">- A</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-engine"></i> POMPA DISTRIBUSI 2</h3>
+              <span id="d2-status" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Running Hour</span> <strong id="d2-rh">- H</strong>
+              </div>
+              <div class="mc-row">
+                <span>Ampere</span> <strong id="d2-amp">- A</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-engine"></i> POMPA DISTRIBUSI 3</h3>
+              <span id="d3-status" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Running Hour</span> <strong id="d3-rh">- H</strong>
+              </div>
+              <div class="mc-row">
+                <span>Ampere</span> <strong id="d3-amp">- A</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-engine"></i> POLA & MODE</h3>
+              <span id="mode" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Waktu Pola 1</span> <strong id="d1-tv">- s</strong>
+              </div>
+              <div class="mc-row">
+                <span>Waktu Pola 2</span> <strong id="d2-tv">- s</strong>
+              </div>
+              <div class="mc-row">
+                <span>Waktu Pola 3</span> <strong id="d3-tv">- s</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-funnel"></i> POMPA FILTER A</h3>
+              <span id="fa-status" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Running Hour</span> <strong id="fa-rh">- H</strong>
+              </div>
+              <div class="mc-row">
+                <span>Ampere</span> <strong id="fa-amp">- A</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-funnel"></i> POMPA FILTER B</h3>
+              <span id="fb-status" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Running Hour</span> <strong id="fb-rh">- H</strong>
+              </div>
+              <div class="mc-row">
+                <span>Ampere</span> <strong id="fb-amp">- A</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-funnel"></i> POMPA SUMPIT 1</h3>
+              <span id="sa-status" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Running Hour</span> <strong id="sa-rh">- H</strong>
+              </div>
+              <div class="mc-row">
+                <span>Ampere</span> <strong id="sba-amp">- A</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+
+            <div class="mc-header">
+              <h3><i class="ph ph-funnel"></i> POMPA SUMPIT 2</h3>
+              <span id="sb-status" class="status-badge inactive">Off</span>
+            </div>
+            <div class="mc-body">
+              <div class="mc-row">
+                <span>Running Hour</span> <strong id="sb-rh">- H</strong>
+              </div>
+              <div class="mc-row">
+                <span>Ampere</span> <strong id="sb-amp">- A</strong>
+              </div>
+              <div class="mc-row"><span></span> <strong id=""></strong></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

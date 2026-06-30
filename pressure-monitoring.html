@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTP PS Dashboard - Pressure Monitoring</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="connection-alarm" class="connection-alarm hidden">
+      <i class="ph ph-warning-circle"></i>
+      <span id="alarm-text">Data tidak Update/Error!</span>
+    </div>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">PS</div>
+          <div class="logo-text">
+            <span class="aqua">WATER</span>
+            <span class="check">TREATMENT</span>
+          </div>
+        </div>
+
+        <div class="sidebar-menu-wrapper">
+          <div class="menu-header">
+            <i class="ph ph-drop"></i>
+            <span>Water Management</span>
+            <i class="ph ph-caret-down"></i>
+          </div>
+          <ul class="sidebar-menu">
+            <li><a href="index.html">Source & Usage</a></li>
+            <li class="active">
+              <a href="pressure-monitoring.html">Pressure Monitoring</a>
+            </li>
+            <li><a href="distribution.html">Distribution</a></li>
+            <li><a href="plant-botanic.html">Plant Botanic</a></li>
+            <li><a href="plant-ps-temp.html">Plant PS Temp</a></li>
+            <li><a href="plant-ps-final.html">Plant PS Final</a></li>
+            <li><a href="activity-monitoring.html">Activity Monitoring</a></li>
+            <li><a href="maintenance.html">Maintenance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <h1>Pressure Monitoring</h1>
+          <div class="topbar-actions">
+            <div class="search-box">
+              <i class="ph ph-magnifying-glass"></i>
+              <input type="text" placeholder="Search" />
+            </div>
+            <button class="btn btn-outline">
+              <i class="ph ph-faders"></i> Filter
+              <i class="ph ph-caret-down"></i>
+            </button>
+            <button class="btn btn-outline">
+              <i class="ph ph-upload-simple"></i> Export
+            </button>
+          </div>
+        </header>
+
+        <div
+          class="dashboard-grid"
+          style="display: flex; flex-direction: column; gap: 20px"
+        >
+          <div
+            class="kpi-grid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(5, 1fr);
+              gap: 15px;
+            "
+          >
+            <div class="card kpi-card">
+              <div class="kpi-icon"><i class="ph ph-gauge"></i></div>
+              <p class="kpi-title">WTP-PS</p>
+              <h3 id="val-wtp-ps">Loading...</h3>
+              <p class="kpi-subtitle" id="time-wtp-ps">Update: -</p>
+              <div id="cond-wtp-ps" class="kpi-condition-wrapper"></div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-icon"><i class="ph ph-gauge"></i></div>
+              <p class="kpi-title">WTP-BTN</p>
+              <h3 id="val-wtp-btn">Loading...</h3>
+              <p class="kpi-subtitle" id="time-wtp-btn">Update: -</p>
+              <div id="cond-wtp-btn" class="kpi-condition-wrapper"></div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-icon"><i class="ph ph-gauge"></i></div>
+              <p class="kpi-title">PRIVE</p>
+              <h3 id="val-prive">Loading...</h3>
+              <p class="kpi-subtitle" id="time-prive">Update: -</p>
+              <div id="cond-prive" class="kpi-condition-wrapper"></div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-icon"><i class="ph ph-gauge"></i></div>
+              <p class="kpi-title">HILLS</p>
+              <h3 id="val-hills">Loading...</h3>
+              <p class="kpi-subtitle" id="time-hills">Update: -</p>
+              <div id="cond-hills" class="kpi-condition-wrapper"></div>
+            </div>
+
+            <div class="card kpi-card">
+              <div class="kpi-icon"><i class="ph ph-gauge"></i></div>
+              <p class="kpi-title">CHARM</p>
+              <h3 id="val-charm">Loading...</h3>
+              <p class="kpi-subtitle" id="time-charm">Update: -</p>
+              <div id="cond-charm" class="kpi-condition-wrapper"></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <h4>Pressure Real-time Trends (Bar)</h4>
+            <div class="chart-legend-top">
+              <span><span class="dot blue"></span> WTP-PS</span>
+              <span><span class="dot light-blue"></span> WTP-BTN</span>
+              <span><span class="dot teal"></span> PRIVE</span>
+              <span><span class="dot green"></span> HILLS</span>
+              <span><span class="dot red"></span> CHARM</span>
+            </div>
+            <div class="canvas-container" style="height: 300px">
+              <canvas id="pressureChart"></canvas>
+            </div>
+          </div>
+
+          <div class="table-section">
+            <h4>Monitoring Pressure Cluster Details</h4>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>CLUSTER / LOKASI</th>
+                    <th id="th-current">TEKANAN SAAT INI</th>
+                    <th id="th-prev">TEKANAN SEBELUMNYA</th>
+                    <th>JAM UPDATE</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="table-body-monitoring"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

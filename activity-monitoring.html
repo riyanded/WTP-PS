@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTP PS Dashboard - Activity Monitoring</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">PS</div>
+          <div class="logo-text">
+            <span class="aqua">WATER</span>
+            <span class="check">TREATMENT</span>
+          </div>
+        </div>
+
+        <div class="sidebar-menu-wrapper">
+          <div class="menu-header">
+            <i class="ph ph-drop"></i>
+            <span>Activity Monitoring</span>
+            <i class="ph ph-caret-down"></i>
+          </div>
+          <ul class="sidebar-menu">
+            <li><a href="index.html">Source & Usage</a></li>
+            <li><a href="pressure-monitoring.html">Pressure Monitoring</a></li>
+            <li><a href="distribution.html">Distribution</a></li>
+            <li>
+              <a href="plant-botanic.html">Plant Botanic</a>
+            </li>
+            <li><a href="plant-ps-temp.html">Plant PS Temp</a></li>
+            <li><a href="plant-ps-final.html">Plant PS Final</a></li>
+            <li class="active">
+              <a href="activity-monitoring.html">Activity Monitoring</a>
+            </li>
+            <li><a href="maintenance.html">Maintenance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <h1>Activity Monitoring</h1>
+          <div class="topbar-actions">
+            <div class="search-box">
+              <i class="ph ph-magnifying-glass"></i>
+              <input type="text" placeholder="Search" />
+            </div>
+            <button class="btn btn-outline">
+              <i class="ph ph-faders"></i> Filter
+              <i class="ph ph-caret-down"></i>
+            </button>
+            <button class="btn btn-outline">
+              <i class="ph ph-upload-simple"></i> Export
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <div class="left-column">
+            <div class="kpi-grid">
+              <div class="card kpi-card">
+                <div class="kpi-icon"><i class="ph ph-gauge"></i></div>
+                <p class="kpi-title">Main Inlet Pressure</p>
+                <div class="kpi-value-row">
+                  <h3>4.2 Bar</h3>
+                  <span class="badge success"
+                    ><i class="ph ph-check-circle"></i> Normal</span
+                  >
+                </div>
+                <p class="kpi-subtitle">Stabil dalam 24 jam terakhir</p>
+              </div>
+              <div class="card kpi-card">
+                <div class="kpi-icon"><i class="ph ph-lightning"></i></div>
+                <p class="kpi-title">Booster Pump Status</p>
+                <div class="kpi-value-row">
+                  <h3>3.1 Bar</h3>
+                  <span class="badge success"
+                    ><i class="ph ph-check-circle"></i> Active</span
+                  >
+                </div>
+                <p class="kpi-subtitle">Pump speed: 78% RPM</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4>Valve Operational Status</h4>
+              <div class="progress-item">
+                <div class="progress-labels">
+                  <span>Main Valve North</span>
+                  <span>100% (Open)</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 100%"></div>
+                </div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-labels">
+                  <span>Bypass Valve South</span>
+                  <span>15% (Throttled)</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div
+                    class="progress-bar-fill"
+                    style="width: 15%; background: var(--danger-color)"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-column">
+            <div class="card chart-card" style="height: 100%">
+              <h4>Pressure Real-time Trends (Bar)</h4>
+              <div class="chart-legend-top">
+                <span><span class="dot blue"></span> Main Pump</span>
+                <span><span class="dot teal"></span> Booster Pump</span>
+              </div>
+              <div class="canvas-container" style="height: 240px">
+                <canvas id="pressureChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="full-width-column">
+            <div class="table-section">
+              <h4>Pump & Pressure Stations Details</h4>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>STATION ID</th>
+                      <th>EQUIPMENT</th>
+                      <th>CURRENT PRESSURE</th>
+                      <th>TARGET PRESSURE</th>
+                      <th>LOCATION</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>ST-01</td>
+                      <td>Main Intake Pump A</td>
+                      <td>4.2 Bar</td>
+                      <td>4.5 Bar</td>
+                      <td>Main Gate Intake</td>
+                      <td><span class="status-badge active">Running</span></td>
+                    </tr>
+                    <tr>
+                      <td>ST-02</td>
+                      <td>Booster Pump North</td>
+                      <td>3.1 Bar</td>
+                      <td>3.0 Bar</td>
+                      <td>North Campus Utility</td>
+                      <td><span class="status-badge active">Running</span></td>
+                    </tr>
+                    <tr>
+                      <td>ST-03</td>
+                      <td>Backwash Pump</td>
+                      <td>0.0 Bar</td>
+                      <td>5.0 Bar</td>
+                      <td>Filter Station</td>
+                      <td>
+                        <span class="status-badge inactive">Standby</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTP PS Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">PS</div>
+          <div class="logo-text">
+            <span class="aqua">WATER</span>
+            <span class="check">TREATMENT</span>
+          </div>
+        </div>
+
+        <div class="sidebar-menu-wrapper">
+          <div class="menu-header">
+            <i class="ph ph-drop"></i>
+            <span>Water Management</span>
+            <i class="ph ph-caret-down"></i>
+          </div>
+          <ul class="sidebar-menu">
+            <li class="active"><a href="index.html">Source & Usage</a></li>
+            <li><a href="pressure-monitoring.html">Pressure Monitoring</a></li>
+            <li><a href="distribution.html">Distribution</a></li>
+            <li><a href="plant-botanic.html">Plant Botanic</a></li>
+            <li><a href="plant-ps-temp.html">Plant PS Temp</a></li>
+            <li><a href="plant-ps-final.html">Plant PS Final</a></li>
+            <li><a href="activity-monitoring.html">Activity Monitoring</a></li>
+            <li><a href="maintenance.html">Maintenance</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <h1>Water Source & Usage</h1>
+          <div class="topbar-actions">
+            <div class="search-box">
+              <i class="ph ph-magnifying-glass"></i>
+              <input type="text" placeholder="Search" />
+            </div>
+            <button class="btn btn-outline">
+              <i class="ph ph-faders"></i> Filter
+              <i class="ph ph-caret-down"></i>
+            </button>
+            <button class="btn btn-outline">
+              <i class="ph ph-upload-simple"></i> Export
+            </button>
+          </div>
+        </header>
+
+        <div class="dashboard-grid">
+          <div class="left-column">
+            <div class="kpi-grid">
+              <div class="card kpi-card">
+                <div class="kpi-icon"><i class="ph ph-drop"></i></div>
+                <p class="kpi-title">Total Daily Intake (m³)</p>
+                <div class="kpi-value-row">
+                  <h3>655</h3>
+                  <span class="badge danger"
+                    ><i class="ph ph-trend-down"></i> 3%</span
+                  >
+                </div>
+                <p class="kpi-subtitle">Compared to last month</p>
+              </div>
+              <div class="card kpi-card">
+                <div class="kpi-icon"><i class="ph ph-waves"></i></div>
+                <p class="kpi-title">Total Daily Usage (m³)</p>
+                <div class="kpi-value-row">
+                  <h3>722</h3>
+                  <span class="badge success"
+                    ><i class="ph ph-trend-up"></i> 5%</span
+                  >
+                </div>
+                <p class="kpi-subtitle">Compared to last month</p>
+              </div>
+              <div class="card kpi-card">
+                <div class="kpi-icon"><i class="ph ph-leaf"></i></div>
+                <p class="kpi-title">Water Recycled</p>
+                <div class="kpi-value-row">
+                  <h3>36%</h3>
+                  <span class="badge success"
+                    ><i class="ph ph-trend-up"></i> 5%</span
+                  >
+                </div>
+                <p class="kpi-subtitle">Compared to last month</p>
+              </div>
+              <div class="card kpi-card">
+                <div class="kpi-icon"><i class="ph ph-target"></i></div>
+                <p class="kpi-title">Savings Target</p>
+                <div class="kpi-value-row">
+                  <h3>15%</h3>
+                  <span class="badge success"
+                    ><i class="ph ph-trend-up"></i> 5%</span
+                  >
+                </div>
+                <p class="kpi-subtitle">Compared to last month</p>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <h4>Water Sources</h4>
+              <div class="chart-legend-top">
+                <span><span class="dot blue"></span> KWA</span>
+                <span><span class="dot light-blue"></span> Rainwater</span>
+                <span><span class="dot teal"></span> South</span>
+                <span><span class="dot gray"></span> North</span>
+              </div>
+              <div class="canvas-container donut-container">
+                <canvas id="donutChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4>Pond Water Levels</h4>
+              <div class="progress-item">
+                <div class="progress-labels">
+                  <span>North</span>
+                  <span>50%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 50%"></div>
+                </div>
+              </div>
+              <div class="progress-item">
+                <div class="progress-labels">
+                  <span>South</span>
+                  <span>30%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: 30%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-column">
+            <div class="card chart-card">
+              <h4>Usage by Category</h4>
+              <div class="canvas-container bar-container">
+                <canvas id="barChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card chart-card">
+              <h4>Monthly Trends</h4>
+              <div class="chart-legend-top">
+                <span><span class="dot blue"></span> Intake (m³)</span>
+                <span><span class="dot red"></span> Usage (m³)</span>
+                <span><span class="dot green"></span> Recycled (m³)</span>
+              </div>
+              <div class="canvas-container line-container">
+                <canvas id="lineChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="full-width-column">
+            <div class="table-section">
+              <h4>Water Sources Details</h4>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>SOURCE</th>
+                      <th>TYPE</th>
+                      <th>DAILY INTAKE</th>
+                      <th>MONTHLY AVERAGE</th>
+                      <th>LOCATION</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>KWA Main Supply</td>
+                      <td>KWA</td>
+                      <td>450 m³</td>
+                      <td>13500 m³</td>
+                      <td>Main Gate</td>
+                      <td><span class="status-badge active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>North Pond</td>
+                      <td>POND</td>
+                      <td>120 m³</td>
+                      <td>3600 m³</td>
+                      <td>North Campus</td>
+                      <td><span class="status-badge active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>South Pond</td>
+                      <td>POND</td>
+                      <td>85 m³</td>
+                      <td>2550 m³</td>
+                      <td>South Campus</td>
+                      <td><span class="status-badge active">Active</span></td>
+                    </tr>
+                    <tr>
+                      <td>Rainwater Harvesting</td>
+                      <td>RAINWATER</td>
+                      <td>0 m³</td>
+                      <td>1200 m³</td>
+                      <td>Factory Rooftop</td>
+                      <td>
+                        <span class="status-badge inactive">Inactive</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

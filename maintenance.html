@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WTP PS Dashboard - Maintenance KPI</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">PS</div>
+          <div class="logo-text">
+            <span class="aqua">WATER</span>
+            <span class="check">TREATMENT</span>
+          </div>
+        </div>
+
+        <div class="sidebar-menu-wrapper">
+          <div class="menu-header">
+            <i class="ph ph-drop"></i>
+            <span>Plant Botanic</span>
+            <i class="ph ph-caret-down"></i>
+          </div>
+          <ul class="sidebar-menu">
+            <li><a href="index.html">Source & Usage</a></li>
+            <li><a href="pressure-monitoring.html">Pressure Monitoring</a></li>
+            <li><a href="distribution.html">Distribution</a></li>
+            <li><a href="plant-botanic.html">Plant Botanic</a></li>
+            <li><a href="plant-ps-temp.html">Plant PS Temp</a></li>
+            <li><a href="plant-ps-final.html">Plant PS Final</a></li>
+            <li class="active">
+              <a href="maintenance.html">Activity Monitoring</a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="header-section" style="margin-bottom: 24px">
+          <h2 style="font-size: 24px; margin-bottom: 4px">
+            Maintenance & KPI Monitoring
+          </h2>
+          <p style="color: var(--text-muted); font-size: 14px">
+            Overview of MTBF, MTTR, and Pareto Analysis for downtime causes.
+          </p>
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+          "
+        >
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-clock-counter-clockwise"></i> MTBF</h3>
+            </div>
+            <div class="mc-body" style="padding: 24px; text-align: center">
+              <span
+                style="
+                  display: block;
+                  font-size: 12px;
+                  color: var(--text-muted);
+                  margin-bottom: 8px;
+                "
+                >Mean Time Between Failures</span
+              >
+              <h2
+                style="font-size: 36px; color: var(--primary-blue); margin: 0"
+              >
+                320
+                <span style="font-size: 16px; color: var(--text-muted)"
+                  >Hrs</span
+                >
+              </h2>
+              <p
+                style="
+                  color: #10b981;
+                  font-size: 13px;
+                  margin-top: 12px;
+                  font-weight: 500;
+                "
+              >
+                <i class="ph ph-trend-up"></i> +12% from last month
+              </p>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-wrench"></i> MTTR</h3>
+            </div>
+            <div class="mc-body" style="padding: 24px; text-align: center">
+              <span
+                style="
+                  display: block;
+                  font-size: 12px;
+                  color: var(--text-muted);
+                  margin-bottom: 8px;
+                "
+                >Mean Time To Repair</span
+              >
+              <h2 style="font-size: 36px; color: #f59e0b; margin: 0">
+                2.5
+                <span style="font-size: 16px; color: var(--text-muted)"
+                  >Hrs</span
+                >
+              </h2>
+              <p
+                style="
+                  color: #10b981;
+                  font-size: 13px;
+                  margin-top: 12px;
+                  font-weight: 500;
+                "
+              >
+                <i class="ph ph-trend-down"></i> -0.5 Hrs from last month
+              </p>
+            </div>
+          </div>
+
+          <div class="machine-card">
+            <div class="mc-header">
+              <h3><i class="ph ph-check-circle"></i> Availability</h3>
+            </div>
+            <div class="mc-body" style="padding: 24px; text-align: center">
+              <span
+                style="
+                  display: block;
+                  font-size: 12px;
+                  color: var(--text-muted);
+                  margin-bottom: 8px;
+                "
+                >Equipment Uptime</span
+              >
+              <h2 style="font-size: 36px; color: #10b981; margin: 0">
+                98.2
+                <span style="font-size: 16px; color: var(--text-muted)">%</span>
+              </h2>
+              <p
+                style="
+                  color: #64748b;
+                  font-size: 13px;
+                  margin-top: 12px;
+                  font-weight: 500;
+                "
+              >
+                Target: 95.0%
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="machine-card"
+          style="grid-column: 1 / -1; padding-bottom: 20px"
+        >
+          <div class="mc-header">
+            <h3>
+              <i class="ph ph-chart-bar"></i> Pareto Analysis: Top Downtime
+              Causes
+            </h3>
+          </div>
+          <div
+            class="mc-body"
+            style="position: relative; height: 350px; padding: 20px"
+          >
+            <canvas id="paretoChart"></canvas>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const ctx = document.getElementById("paretoChart");
+        if (ctx) {
+          new Chart(ctx.getContext("2d"), {
+            type: "bar",
+            data: {
+              // Label penyebab kerusakan
+              labels: [
+                "Pump Seal Leak",
+                "Motor Overheat",
+                "Sensor Error",
+                "Valve Stuck",
+                "Pipe Leak",
+                "Others",
+              ],
+              datasets: [
+                {
+                  // Line Chart untuk persentase kumulatif (Pareto Line)
+                  type: "line",
+                  label: "Cumulative %",
+                  data: [45, 70, 85, 93, 98, 100], // Nilai kumulatif persen
+                  borderColor: "#ef4444", // Merah
+                  backgroundColor: "#ef4444",
+                  borderWidth: 2,
+                  tension: 0.3,
+                  yAxisID: "y1",
+                  marker: { radius: 4 },
+                },
+                {
+                  // Bar Chart untuk Frekuensi/Jam Downtime
+                  type: "bar",
+                  label: "Downtime Hours",
+                  data: [45, 25, 15, 8, 5, 2], // Nilai jam downtime
+                  backgroundColor: "#3b82f6", // Biru
+                  borderRadius: 4,
+                  yAxisID: "y",
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: {
+                mode: "index",
+                intersect: false,
+              },
+              plugins: {
+                legend: {
+                  position: "top",
+                },
+              },
+              scales: {
+                y: {
+                  type: "linear",
+                  display: true,
+                  position: "left",
+                  title: {
+                    display: true,
+                    text: "Downtime Hours",
+                  },
+                  grid: { color: "#f1f5f9" },
+                },
+                y1: {
+                  type: "linear",
+                  display: true,
+                  position: "right",
+                  title: {
+                    display: true,
+                    text: "Cumulative Percentage (%)",
+                  },
+                  min: 0,
+                  max: 100,
+                  grid: {
+                    drawOnChartArea: false, // Menghindari garis grid bertabrakan
+                  },
+                },
+              },
+            },
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
